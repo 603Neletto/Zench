@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Reservas</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>💅 Admin</h2>
+                <p>Salón de Uñas Bella</p>
+            </div>
+            <nav>
+                <a href="#reservas" class="nav-item active" data-section="reservas">
+                    📅 Reservas
+                </a>
+                <a href="#calendario" class="nav-item" data-section="calendario">
+                    🗓️ Calendario
+                </a>
+                <a href="#estadisticas" class="nav-item" data-section="estadisticas">
+                    📊 Estadísticas
+                </a>
+                <a href="#configuracion" class="nav-item" data-section="configuracion">
+                    ⚙️ Configuración
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="btnLogout" class="btn-logout">🚪 Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="pageTitle">Reservas del Día</h1>
+                <div class="top-bar-actions">
+                    <span id="fechaActual" class="fecha-badge"></span>
+                    <button id="btnNuevaReserva" class="btn-primary">+ Nueva Reserva</button>
+                </div>
+            </header>
+
+            <!-- SECCIÓN: LISTA DE RESERVAS -->
+            <section id="section-reservas" class="section active">
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label>Filtrar por fecha:</label>
+                        <input type="date" id="filterFecha" value="">
+                    </div>
+                    <div class="filter-group">
+                        <label>Estado:</label>
+                        <select id="filterEstado">
+                            <option value="todos">Todos</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="confirmada">Confirmada</option>
+                            <option value="completada">Completada</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Servicio:</label>
+                        <select id="filterServicio">
+                            <option value="todos">Todos</option>
+                            <option value="manicura_basica">Manicura Básica</option>
+                            <option value="manicura_semi">Manicura Semipermanente</option>
+                            <option value="manicura_gel">Manicura en Gel</option>
+                            <option value="pedicura_basica">Pedicura Básica</option>
+                            <option value="pedicura_semi">Pedicura Semipermanente</option>
+                            <option value="combo_mani_pedi">Combo Mani + Pedi</option>
+                            <option value="nail_art">Nail Art</option>
+                            <option value="retirado">Retirado</option>
+                        </select>
+                    </div>
+                    <button id="btnRefresh" class="btn-secondary">🔄 Actualizar</button>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="statTotal">0</span>
+                            <span class="stat-label">Total Reservas</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="statPendientes">0</span>
+                            <span class="stat-label">Pendientes</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="statConfirmadas">0</span>
+                            <span class="stat-label">Confirmadas</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="statIngresos">0€</span>
+                            <span class="stat-label">Ingresos Est.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="tablaReservas">
+                        <thead>
+                            <tr>
+                                <th>Hora</th>
+                                <th>Cliente</th>
+                                <th>Teléfono</th>
+                                <th>Servicio</th>
+                                <th>Estado</th>
+                                <th>Notas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyReservas">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                    <div id="emptyState" class="empty-state" hidden>
+                        <p>📭 No hay reservas para esta fecha</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: CALENDARIO -->
+            <section id="section-calendario" class="section">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button id="calPrev" class="btn-icon">◀</button>
+                        <h2 id="calMonthYear"></h2>
+                        <button id="calNext" class="btn-icon">▶</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Se genera dinámicamente -->
+                    </div>
+                </div>
+                <div class="calendar-legend">
+                    <span class="legend-item"><span class="dot pendiente"></span> Pendiente</span>
+                    <span class="legend-item"><span class="dot confirmada"></span> Confirmada</span>
+                    <span class="legend-item"><span class="dot completada"></span> Completada</span>
+                    <span class="legend-item"><span class="dot cancelada"></span> Cancelada</span>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: ESTADÍSTICAS -->
+            <section id="section-estadisticas" class="section">
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Reservas por Semana</h3>
+                        <canvas id="chartSemanal"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Servicios más Solicitados</h3>
+                        <canvas id="chartServicios"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Ingresos por Mes</h3>
+                        <canvas id="chartIngresos"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Tasa de Cancelación</h3>
+                        <canvas id="chartCancelacion"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: CONFIGURACIÓN -->
+            <section id="section-configuracion" class="section">
+                <div class="config-grid">
+                    <div class="config-card">
+                        <h3>⏰ Horario de Atención</h3>
+                        <div class="config-form">
+                            <div class="form-row">
+                                <label>Apertura:</label>
+                                <input type="time" id="configApertura" value="10:00">
+                            </div>
+                            <div class="form-row">
+                                <label>Cierre:</label>
+                                <input type="time" id="configCierre" value="20:00">
+                            </label>
+                            </div>
+                            <div class="form-row">
+                                <label>Duración cita (min):</label>
+                                <input type="number" id="configDuracion" value="30" min="15" max="120" step="15">
+                            </div>
+                            <button class="btn-primary" onclick="guardarConfiguracion()">Guardar</button>
+                        </div>
+                    </div>
+                    <div class="config-card">
+                        <h3>🔔 Notificaciones</h3>
+                        <div class="config-form">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="notifEmail" checked>
+                                Enviar recordatorio por email
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="notifSMS" checked>
+                                Enviar recordatorio por SMS
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="notifWhatsApp">
+                                Enviar por WhatsApp
+                            </label>
+                            <div class="form-row">
+                                <label>Horas antes del recordatorio:</label>
+                                <input type="number" id="configRecordatorio" value="24" min="1" max="72">
+                            </div>
+                            <button class="btn-primary" onclick="guardarNotificaciones()">Guardar</button>
+                        </div>
+                    </div>
+                    <div class="config-card">
+                        <h3>💶 Precios de Servicios</h3>
+                        <div class="config-form" id="preciosForm">
+                            <!-- Se genera dinámicamente -->
+                        </div>
+                        <button class="btn-primary" onclick="guardarPrecios()">Guardar Precios</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: NUEVA RESERVA MANUAL -->
+    <div id="modalReserva" class="modal" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nueva Reserva Manual</h3>
+                <button class="btn-close" onclick="cerrarModal()">&times;</button>
+            </div>
+            <form id="formNuevaReserva">
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" id="manualNombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono:</label>
+                    <input type="tel" id="manualTelefono" required>
+                </div>
+                <div class="form-group">
+                    <label>Servicio:</label>
+                    <select id="manualServicio" required>
+                        <option value="manicura_basica">Manicura Básica - 15€</option>
+                        <option value="manicura_semi">Manicura Semipermanente - 25€</option>
+                        <option value="manicura_gel">Manicura en Gel - 30€</option>
+                        <option value="pedicura_basica">Pedicura Básica - 20€</option>
+                        <option value="pedicura_semi">Pedicura Semipermanente - 30€</option>
+                        <option value="combo_mani_pedi">Combo Mani + Pedi - 40€</option>
+                        <option value="nail_art">Nail Art - 10€+</option>
+                        <option value="retirado">Retirado - 10€</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha:</label>
+                        <input type="date" id="manualFecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Hora:</label>
+                        <select id="manualHora" required></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notas:</label>
+                    <textarea id="manualNotas" rows="2"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Crear Reserva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

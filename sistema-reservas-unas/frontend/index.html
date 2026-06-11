@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva tu Cita - Salón de Uñas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- reCAPTCHA v3 para seguridad anti-bot -->
+    <script src="https://www.google.com/recaptcha/api.js?render=YOUR_RECAPTCHA_SITE_KEY"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💅 Salón de Uñas Bella</h1>
+            <p>Reserva tu cita en minutos</p>
+        </header>
+
+        <main>
+            <form id="reservaForm" class="form-reserva" novalidate>
+                <h2>Datos de tu Reserva</h2>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre completo *</label>
+                    <input 
+                        type="text" 
+                        id="nombre" 
+                        name="nombre" 
+                        required 
+                        maxlength="100"
+                        pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]{2,100}$"
+                        placeholder="Ej: María García"
+                        autocomplete="name"
+                    >
+                    <span class="error-msg" id="error-nombre"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono *</label>
+                    <input 
+                        type="tel" 
+                        id="telefono" 
+                        name="telefono" 
+                        required 
+                        maxlength="20"
+                        pattern="^[+]?[0-9\s\-]{8,20}$"
+                        placeholder="Ej: +34 612 345 678"
+                        autocomplete="tel"
+                    >
+                    <span class="error-msg" id="error-telefono"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email (opcional)</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        maxlength="255"
+                        placeholder="tu@email.com"
+                        autocomplete="email"
+                    >
+                    <span class="error-msg" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="servicio">Tipo de servicio *</label>
+                    <select id="servicio" name="servicio" required>
+                        <option value="" disabled selected>Selecciona un servicio</option>
+                        <option value="manicura_basica">Manicura Básica - 15€</option>
+                        <option value="manicura_semi">Manicura Semipermanente - 25€</option>
+                        <option value="manicura_gel">Manicura en Gel - 30€</option>
+                        <option value="pedicura_basica">Pedicura Básica - 20€</option>
+                        <option value="pedicura_semi">Pedicura Semipermanente - 30€</option>
+                        <option value="combo_mani_pedi">Combo Mani + Pedi - 40€</option>
+                        <option value="nail_art">Nail Art / Decoración - 10€+</option>
+                        <option value="retirado">Retirado de producto - 10€</option>
+                    </select>
+                    <span class="error-msg" id="error-servicio"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha">Fecha *</label>
+                        <input 
+                            type="date" 
+                            id="fecha" 
+                            name="fecha" 
+                            required
+                            min=""
+                        >
+                        <span class="error-msg" id="error-fecha"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hora">Hora *</label>
+                        <select id="hora" name="hora" required disabled>
+                            <option value="" disabled selected>Primero selecciona fecha</option>
+                        </select>
+                        <span class="error-msg" id="error-hora"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notas">Notas adicionales</label>
+                    <textarea 
+                        id="notas" 
+                        name="notas" 
+                        maxlength="500"
+                        rows="3"
+                        placeholder="Alergias, preferencias, etc."
+                    ></textarea>
+                    <span class="char-count">0 / 500</span>
+                </div>
+
+                <div class="form-group terms">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="acepto" name="acepto" required>
+                        <span>Acepto la política de privacidad y cancelación *</span>
+                    </label>
+                    <span class="error-msg" id="error-acepto"></span>
+                </div>
+
+                <button type="submit" id="btnSubmit" class="btn-primary">
+                    <span class="btn-text">Confirmar Reserva</span>
+                    <span class="btn-loading" hidden>⏳ Procesando...</span>
+                </button>
+
+                <div id="mensajeResultado" class="mensaje-resultado" hidden></div>
+            </form>
+        </main>
+
+        <footer>
+            <p>📍 Calle Principal 123, Madrid | 📞 612 345 678</p>
+            <p>Horario: Lunes-Sábado 10:00 - 20:00</p>
+        </footer>
+    </div>
+
+    <script src="js/reserva.js"></script>
+</body>
+</html>
